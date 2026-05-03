@@ -2,7 +2,9 @@ FROM php:8.2-apache
 
 RUN apt-get update && apt-get install -y \
     git unzip curl zip \
+    sqlite3 libsqlite3-dev \
     libpq-dev libzip-dev libonig-dev libxml2-dev libpng-dev \
+    pkg-config \
     && docker-php-ext-install \
         pdo pdo_mysql pdo_pgsql pdo_sqlite zip mbstring xml \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
